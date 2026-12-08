@@ -1,0 +1,212 @@
+/* .emi-calculator {
+  max-width: 550px;
+  width: 100%;
+}
+
+.emi-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #212529;
+}
+
+.emi-header p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+.emi-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e7f0ff;
+  color: #0d6efd;
+  border-radius: 50%;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.emi-calculator .form-control {
+  border-color: #dee2e6;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.emi-calculator .form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.emi-calculator .btn-primary {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 12px;
+}
+
+.emi-main-result {
+  background-color: #eaf2ff;
+  color: #0d6efd;
+}
+
+.emi-main-result p {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.emi-main-result h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.result-row {
+  padding: 15px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.result-row span {
+  color: #6c757d;
+}
+
+.result-row strong {
+  color: #212529;
+}
+
+@media (max-width: 576px) {
+  .emi-header h1 {
+    font-size: 24px;
+  }
+
+  .emi-calculator .card-body {
+    padding: 20px !important;
+  }
+
+  .emi-main-result h2 {
+    font-size: 25px;
+  }
+}
+ */
+
+.emi-calculator {
+    max-width: 550px;
+    width: 100%;
+}
+
+.emi-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.emi-header p {
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.emi-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e7f0ff;
+    color: #0d6efd;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.emi-calculator .form-control {
+    border-color: #dee2e6;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.emi-calculator .form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.emi-calculator .btn-primary {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 12px;
+}
+
+.emi-main-result {
+    background-color: #eaf2ff;
+    color: #0d6efd;
+}
+
+.emi-main-result p {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.emi-main-result h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.result-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.result-row span {
+    color: #6c757d;
+}
+
+.result-row strong {
+    color: #212529;
+}
+
+
+.emi-calculator .form-control.is-invalid {
+  border-color: #dc3545;
+  border-width: 2px;
+}
+
+.emi-calculator .form-control.is-invalid:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.field-invalid-label {
+  color: #dc3545;
+}
+
+.field-invalid-text {
+  font-size: 13px;
+  color: #dc3545;
+}
+/* Laptop / desktop: form left, result right */
+@media (min-width: 992px) {
+    .emi-calculator {
+        max-width: 1000px;
+    }
+}
+
+.result-placeholder,
+.emi-result-placeholder {
+    border: 1px dashed #c9dcff;
+    background-color: #fbfcff;
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #6c757d;
+}
+
+@media (max-width: 576px) {
+    .emi-header h1 {
+        font-size: 24px;
+    }
+
+    .emi-calculator .card-body {
+        padding: 20px !important;
+    }
+
+    .emi-main-result h2 {
+        font-size: 25px;
+    }
+}

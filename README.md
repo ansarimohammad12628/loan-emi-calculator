@@ -1,70 +1,136 @@
-# Getting Started with Create React App
+# Loan EMI Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean and responsive **Loan EMI Calculator** built with **React**. Enter the loan amount, interest rate and tenure, and instantly see your monthly EMI, total interest and total payment.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Instant EMI calculation** using the standard reducing-balance formula
+- **Field-wise validation** with SweetAlert2 popups (Loan Amount, Interest Rate, Loan Tenure)
+- **Red highlight** on invalid fields — red border, red label and a small error message under the field
+- **Loading state** on the Calculate button while the result is being prepared
+- **Fully responsive layout**
+  - Mobile: form on top, result below
+  - Laptop / desktop: form on the left, result on the right
+- **Indian currency formatting** (₹ with `en-IN` number format)
+- Zero-interest loans supported (0% per year)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+| Technology  | Usage                                 |
+| ----------- | ------------------------------------- |
+| React       | UI and component state                |
+| Bootstrap 5 | Layout, cards, form controls, spinner |
+| SweetAlert2 | Validation error popups               |
+| CSS3        | Custom styling and media queries      |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js (v14 or above)
+- npm
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Installation
 
-### `npm run eject`
+    # clone the project
+    git clone <your-repo-url>
+    cd emi-calculator
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+    # install dependencies
+    npm install
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+    # start the development server
+    npm start
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The app opens at **http://localhost:3000**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Production build
 
-## Learn More
+    npm run build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
 
-### Code Splitting
+    emi-calculator/
+    ├── public/
+    │   └── index.html
+    ├── src/
+    │   ├── assets/
+    │   │   └── css/
+    │   │       └── LoanEMICalculator.css
+    │   ├── components/
+    │   │   └── LoanEMICalculator.js
+    │   ├── App.js
+    │   ├── App.css
+    │   ├── index.css
+    │   └── index.js
+    ├── package.json
+    └── README.md
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## How the EMI is Calculated
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+    EMI = [P × r × (1 + r)^n] / [(1 + r)^n − 1]
 
-### Making a Progressive Web App
+Where:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- **P** = principal loan amount
+- **r** = monthly interest rate (annual rate ÷ 12 ÷ 100)
+- **n** = loan tenure in months (years × 12)
 
-### Advanced Configuration
+If the interest rate is **0%**, EMI is simply P ÷ n.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **Total Payment** = EMI × months
+- **Total Interest** = Total Payment − Principal
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Validation Rules
 
-### `npm run build` fails to minify
+| Field         | Valid input                              |
+| ------------- | ---------------------------------------- |
+| Loan Amount   | Positive whole number                    |
+| Interest Rate | 0 or more (decimals allowed, e.g. 8.5)   |
+| Loan Tenure   | Positive whole number of years           |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If any field is invalid, it turns **red** (border, label and a small message under the field) and a SweetAlert popup shows the exact problem for that field.
+
+---
+
+## Example
+
+For a loan of **₹5,00,000** at **10% per year** for **5 years**:
+
+- Monthly EMI: **≈ ₹10,623**
+- Total Interest: **≈ ₹1,37,380**
+- Total Payment: **≈ ₹6,37,380**
+
+---
+
+## Responsive Behaviour
+
+| Screen           | Layout                                |
+| ---------------- | ------------------------------------- |
+| Mobile (<576px)  | Single column, result below form      |
+| Tablet           | Single column                         |
+| Desktop (≥992px) | Two columns — form left, result right |
+
+---
+
+## License
+
+This project is open for learning and personal use.
+
+---
+
+## Author
+
+Your Name — [GitHub](https://github.personal-com/)
